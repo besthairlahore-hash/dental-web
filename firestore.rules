@@ -1,0 +1,94 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function hasStaffRole(allowedRoles) {
+      return isSignedIn()
+        && request.auth.token.role != null
+        && request.auth.token.role in allowedRoles;
+    }
+
+    function isAdmin() {
+      return hasStaffRole(['admin']);
+    }
+
+    function isAnyStaff() {
+      return hasStaffRole(['admin', 'receptionist', 'dentist']);
+    }
+
+    // Public slot availability (contains no patient PII)
+    match /slots/{slotId} {
+      allow read: if true;
+      allow write: if false; // Written only via server-side Admin SDK transactions
+    }
+
+    // Bookings & OTPs: strictly protected; patients use verified Cloud/API endpoints only
+    match /bookings/{bookingId} {
+      allow read: if isAnyStaff();
+      allow write: if false; // Written only via server-side Admin SDK transactions
+    }
+
+    match /bookingOtps/{otpId} {
+      allow read, write: if false; // Server-only
+    }
+
+    // Patient records & clinical notes: authorized staff only
+    match /patients/{patientId} {
+      allow read, write: if isAnyStaff();
+    }
+
+    // Cloudinary asset metadata: authorized staff only
+    match /cloudinaryAssets/{assetId} {
+      allow read: if isAnyStaff();
+      allow create, update: if isAnyStaff();
+      allow delete: if isAdmin();
+    }
+
+    // Staff notifications, messages, activity log
+    match /notifications/{notificationId} {
+      allow read, update: if isAnyStaff();
+      allow create, delete: if isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow read, update: if hasStaffRole(['admin', 'receptionist']);
+      allow create, delete: if false; // Created by server-side API route only
+    }
+
+    match /activityLog/{logId} {
+      allow read: if isAdmin();
+      allow write: if false; // Server-only audit trail
+    }
+
+    // Staff FCM tokens: user can manage their own token doc if staff
+    match /staffPushTokens/{uid} {
+      allow read: if isAdmin() || (isAnyStaff() && request.auth.uid == uid);
+      allow write: if isAnyStaff() && request.auth.uid == uid;
+    }
+
+    // Clinic settings & website content: public read for websiteContent, admin write
+    match /clinicSettings/websiteContent {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /clinicSettings/{docId} {
+      allow read: if isAnyStaff();
+      allow write: if isAdmin();
+    }
+
+    // Lookup rate limits: server-only
+    match /lookupRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

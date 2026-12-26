@@ -1,0 +1,26 @@
+{
+  "name": "@brightnest/shared",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./demoData": "./src/demoData.ts",
+    "./booking-catalog": "./src/booking-catalog.ts",
+    "./booking-security": "./src/booking-security.ts",
+    "./firebase-client": "./src/firebase-client.ts",
+    "./firebase-admin": "./src/firebase-admin.ts",
+    "./cloudinary": "./src/cloudinary.ts",
+    "./staff-auth": "./src/staff-auth.ts",
+    "./staff-push": "./src/staff-push.ts",
+    "./voucher-pdf": "./src/voucher-pdf.ts",
+    "./admin-demo-data": "./src/admin-demo-data.ts",
+    "./website-content": "./src/website-content.ts"
+  },
+  "dependencies": {
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
