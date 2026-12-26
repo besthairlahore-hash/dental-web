@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F3F9FF"/>
+  <rect x="24" y="24" width="752" height="552" rx="24" fill="#FFFFFF" stroke="#D4E3FF" stroke-width="2"/>
+  <circle cx="400" cy="250" r="56" fill="#E5F2FF"/>
+  <path d="M382 228C370 228 361 238 361 252C361 268 370 286 378 302C381 308 388 308 392 302L400 288L408 302C412 308 419 308 422 302C430 286 439 268 439 252C439 238 430 228 418 228C409 228 403 233 400 237C397 233 391 228 382 228Z" fill="#1668C7"/>
+  <text x="400" y="346" text-anchor="middle" fill="#0F2744" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">BrightNest Dental Studio</text>
+  <text x="400" y="376" text-anchor="middle" fill="#324866" font-family="system-ui, -apple-system, sans-serif" font-size="15">Willowbrook Studio • Image Placeholder</text>
+</svg>
